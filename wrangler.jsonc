@@ -1,0 +1,71 @@
+{
+	"name": "carepkg",
+	"main": "src/index.js",
+	"compatibility_date": "2026-11-01",
+	"workers_dev": false,
+	"observability": {
+		"enabled": false
+	},
+	"preview_urls": false,
+	"routes": [
+		{
+			"pattern": "carepkg.app",
+			"custom_domain": true
+		}
+	],
+	"vars": {
+		"ADMIN_ORIGIN": "http://127.0.0.1:5050",
+		"COST_GOAL": "3",
+		"DISCORD_PUBLIC_KEY": "2aa88c27b1a5cb56b68d3dae86270bbc9b3e07452400075654ad0af961edd55e"
+	},
+	"triggers": {
+		"crons": ["7 * * * *"]
+	},
+	"assets": {
+		"directory": "./dist",
+		"binding": "ASSETS"
+	},
+	"d1_databases": [
+		{
+			"binding": "carepkg",
+			"database_name": "carepkg",
+			"database_id": "ec8ef37b-305d-4f74-b186-7e55ded92ced"
+		}
+	],
+	"r2_buckets": [
+		{
+			"binding": "files",
+			"bucket_name": "carepkg-files"
+		}
+	],
+	"durable_objects": {
+		"bindings": [
+			{
+				"name": "mailbox",
+				"class_name": "Mailbox"
+			},
+			{
+				"name": "pager",
+				"class_name": "Pager"
+			},
+			{
+				"name": "board",
+				"class_name": "Board"
+			}
+		]
+	},
+	"migrations": [
+		{
+			"tag": "v1",
+			"new_sqlite_classes": ["Mailbox"]
+		},
+		{
+			"tag": "v2",
+			"new_sqlite_classes": ["Pager"]
+		},
+		{
+			"tag": "v3",
+			"new_sqlite_classes": ["Board"]
+		}
+	]
+}

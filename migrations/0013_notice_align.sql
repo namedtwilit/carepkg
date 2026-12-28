@@ -1,0 +1,1 @@
+ALTER TABLE notice ADD COLUMN align TEXT NOT NULL DEFAULT 'left';

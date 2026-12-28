@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings - carepkg</title>
+  <link rel="icon" type="image/png" href="icons/label.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="shared.js"></script>
+</head>
+<body>
+  <header>
+    <a class="logo home" href="/"><img class="logo-icon" src="icons/label.png" alt=""><span>carepkg<span class="tld">.app</span></span></a>
+    <nav>
+      <a class="link" href="/">back</a>
+    </nav>
+  </header>
+
+  <main class="doc settings-page">
+    <h1>Settings</h1>
+
+    <section class="set-block">
+      <div class="set-head">
+        <h3>Your ID</h3>
+        <button class="quiet small-btn push send-link" type="button">copy send link</button>
+        <button class="quiet help" type="button" aria-label="what's an ID?">?</button>
+      </div>
+      <div class="help-box" hidden>
+        <h4>What's an ID?</h4>
+        <p>Your ID is how people send you stuff. Only give it to people you want packages from. If your ID ends up somewhere you do not want it, press New ID. Your old ID stops working, and anyone who only had the old one can't reach you anymore.</p>
+        <a href="/privacy#id">Learn more</a>
+      </div>
+      <p class="idtext">••••-••••-••</p>
+      <div class="row">
+        <button class="show">Show ID</button>
+        <button class="quiet renew">New ID</button>
+      </div>
+    </section>
+
+    <section class="set-block">
+      <div class="set-head">
+        <h3>Username</h3>
+        <span class="my-name"></span>
+      </div>
+      <form class="rename">
+        <input name="newname" maxlength="14" autocomplete="off" placeholder="new username" readonly required>
+        <button class="small-btn" type="submit">Save</button>
+      </form>
+      <p class="left"></p>
+      <ul class="rules">
+        <li>3 to 14 letters, numbers or _</li>
+        <li>No spaces</li>
+        <li>You can change it 2 times a month</li>
+        <li>After you change it, your old name stays yours for a month so nobody else can take it</li>
+        <li>Messages you already sent keep the name you had when you sent them</li>
+      </ul>
+    </section>
+
+    <section class="set-block">
+      <div class="set-head">
+        <h3>Trusted users</h3>
+        <button class="quiet small-btn push toggle-list" data-list=".trusted-list">show</button>
+      </div>
+      <ul class="people trusted-list" hidden></ul>
+    </section>
+
+    <section class="set-block">
+      <div class="set-head">
+        <h3>Blocked users</h3>
+        <button class="quiet small-btn push toggle-list" data-list=".blocked-list">show</button>
+      </div>
+      <ul class="people blocked-list" hidden></ul>
+    </section>
+
+    <section class="set-block">
+      <div class="set-head">
+        <h3>Safe Mode</h3>
+        <a class="learn" href="/privacy#safe-mode">learn more</a>
+        <button class="quiet small-btn push safe-btn">off</button>
+      </div>
+    </section>
+
+    <section class="set-block">
+      <div class="set-head">
+        <h3>Read receipts</h3>
+        <button class="quiet small-btn push receipts-btn">on</button>
+      </div>
+    </section>
+
+    <section class="set-block">
+      <div class="set-head">
+        <h3>Findable by username</h3>
+        <button class="quiet small-btn push findable-btn">off</button>
+      </div>
+    </section>
+
+    <section class="set-block">
+      <div class="set-head">
+        <h3>Markdown</h3>
+        <button class="quiet small-btn push md-btn">on</button>
+      </div>
+    </section>
+
+    <section class="set-block">
+      <div class="set-head">
+        <h3>Account</h3>
+        <button class="quiet small-btn push my-data" type="button">Download my data</button>
+        <button class="danger-btn small-btn delete-account" type="button">Delete account</button>
+      </div>
+    </section>
+
+    <p class="version"></p>
+  </main>
+
+  <dialog id="confirm">
+    <div class="box">
+      <h2 class="confirm-title">Are you sure?</h2>
+      <p class="note confirm-text" hidden></p>
+      <div class="row">
+        <button class="confirm-yes">Yes</button>
+        <button class="danger-btn confirm-no">Nevermind</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="delete">
+    <div class="box">
+      <h2 class="confirm-title">Delete account</h2>
+      <form class="delete-form">
+        <input name="pass" type="password" autocomplete="current-password" required>
+        <div class="row">
+          <button class="danger-btn" type="submit">Delete</button>
+          <button class="quiet delete-no" type="button">Nevermind</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <script src="settings.js"></script>
+</body>
+</html>

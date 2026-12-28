@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy - carepkg</title>
+  <link rel="icon" type="image/png" href="icons/label.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="shared.js"></script>
+</head>
+<body>
+  <header>
+    <a class="logo home" href="/"><img class="logo-icon" src="icons/label.png" alt=""><span>carepkg<span class="tld">.app</span></span></a>
+    <nav>
+      <a class="link" href="/terms">terms</a>
+    </nav>
+  </header>
+
+  <main class="doc">
+    <h1>Privacy</h1>
+    <p class="updated">Last updated December 28, 2026</p>
+
+    <p>carepkg lets you send messages, links and files to someone using their ID. It's built to only collect the minimum amount of information needed as possible. This page goes over what we keep and see from you and for how long.</p>
+    <p>carepkg is run by Twilit. For anything about this page or your data, email <a href="mailto:contact@carepkg.app">contact@carepkg.app</a>.</p>
+
+    <h2 id="short">The short version</h2>
+    <ul>
+      <li>Messages, links, file names, thumbnails and files are end-to-end encrypted. We can't read them.</li>
+      <li>We only see your email long enough to send your login code and we don't keep it. Instead, we keep a scrambled version (a <em>hash</em>) that can't be turned back into your email.</li>
+      <li>Packages are deleted after 7 days or sooner when you clear or decline them. Reported packages can be kept longer (see <a href="#reports">Reports and the law</a>).</li>
+      <li>We do not have ads or trackers on this site and we don't sell anything about you or share it for advertising.</li>
+    </ul>
+
+    <h2 id="id">Your ID</h2>
+    <p>Your ID is how people send you things. Only give it to people you want packages from. Anyone who has it can send you packages, but nothing opens until you accept it. Until then, you only see who sent it, how many files it has and how big it is.</p>
+    <p>If your ID ends up somewhere you do not want it, press New ID in settings. Your old ID stops working, and anyone who only had the old one can't reach <em>you</em> anymore. People you already got packages from keep showing up by username, but they'll need your new ID to send you more.</p>
+    <p>We store your ID in two ways: a hash so we can find you when someone types it in, and an encrypted copy so you can see it again in settings. That copy is locked with our key, not yours, so our server can read your ID, but never your packages. When someone sends you a package, the ID they used is saved with that package so you can check which ID they had.</p>
+    <p><strong>Findable by username</strong> is off by default. When it's on (in settings), people can send you packages by typing your username instead of your ID. They don't see your ID. Turn it off and your username stops working for sending.</p>
+
+    <h2 id="safe-mode">Safe Mode, trusted and blocked users</h2>
+    <p><strong>Safe Mode</strong> means only people you trust can send you anything. Everyone else's packages are just dropped entirely, and to them it looks like the package was sent normally.</p>
+    <p><strong>Trusting</strong> someone marks their packages as trusted and lets them through when Safe Mode is on.</p>
+    <p><strong>Blocking</strong> someone stops all their packages to you, and deletes the ones they already sent. They are <em>not</em> told they've been blocked. You can also unblock them in settings.</p>
+    <p>Your trusted and blocked lists are saved on our server so that they work on every device you sign in on.</p>
+    <p><strong>Read receipts</strong> show the sender when you open their package. You can turn them off in settings. Packages that are either declined, blocked or expired all show as not opened so nobody can tell if you blocked them.</p>
+
+    <h2 id="stored">What we store</h2>
+    <table>
+      <tr><th>What</th><th>How</th><th>How long</th></tr>
+      <tr><td>Email</td><td>Hash only, not the email itself</td><td>Until your account is deleted, or longer in a few cases (see <a href="#rights">Your choices</a>)</td></tr>
+      <tr><td>Login codes</td><td>Hash only</td><td>10 minutes</td></tr>
+      <tr><td>Sign-in session</td><td>Hash of a random token, in a cookie on your device</td><td>30 days</td></tr>
+      <tr><td>Username</td><td>Plain text, shown to people you send to and get packages from</td><td>Until you change it or delete your account</td></tr>
+      <tr><td>Old usernames</td><td>Your old username after you change it so nobody else can take it and pretend to be you</td><td>1 month</td></tr>
+      <tr><td>Username changes</td><td>When you changed it, since you can only change it twice a month</td><td>1 month</td></tr>
+      <tr><td>ID</td><td>Hash and an encrypted copy we can open</td><td>Until you change it or delete your account</td></tr>
+      <tr><td>Encryption keys</td><td>Public key and your private key locked with your passphrase</td><td>Until your account is deleted</td></tr>
+      <tr><td>Previously sent</td><td>End-to-end encrypted list of the last people you sent to (their names and IDs), only you can open it</td><td>Until you remove them or delete your account</td></tr>
+      <tr><td>Sent messages</td><td>An end-to-end encrypted copy of what you sent and who to, only you can open it. We also save when you sent it and whether it was opened</td><td>7 days, or until you delete it</td></tr>
+      <tr><td>Packages</td><td>End-to-end encrypted</td><td>7 days, or until cleared, deleted or declined (pinned ones: the text stays until you unpin it, files still go after 7 days. Reported ones: up to 1 year, see <a href="#reports">Reports and the law</a>)</td></tr>
+      <tr><td>Files</td><td>End-to-end encrypted, in pieces</td><td>Same as the package they're in</td></tr>
+      <tr><td>Trusted and blocked users, Safe Mode, read receipts, findable by username</td><td>Plain, linked to your account</td><td>Until you change them</td></tr>
+      <tr><td>Rate limit logs</td><td>Who sent, to who, and when</td><td>2 to 3 hours</td></tr>
+      <tr><td>Sign-in limit log</td><td>Hash of your email and IP address, and when a code was sent</td><td>2 to 3 hours</td></tr>
+      <tr><td>Account age</td><td>When you signed up, and whether we've verified your account (verified accounts skip the new-account limits)</td><td>Until your account is deleted</td></tr>
+      <tr><td>Agreed to terms</td><td>When you ticked the boxes at sign-in</td><td>Until your account is deleted</td></tr>
+      <tr><td>Warnings</td><td>The text we sent you</td><td>Until you press "got it", or your account is deleted</td></tr>
+      <tr><td>Limits and suspensions</td><td>When they end, and your lowered limit</td><td>Until they end</td></tr>
+      <tr><td>Copyright strikes</td><td>How many you have</td><td>Until your account is deleted</td></tr>
+      <tr><td>Reports</td><td>What was reported, by who, why, the sender's email hash, and anything the reporter sent us</td><td>30 days, or 1 year if sent to NCMEC</td></tr>
+      <tr><td>Banned accounts</td><td>Email hash, the reason, and a hash of the IP address it connects from</td><td>IP hash: up to 60 days. Email hash: up to 120 days</td></tr>
+      <tr><td>Child safety bans</td><td>The real IP address (not a hash) and the username, sent to NCMEC with the report</td><td>1 year, like the rest of the report</td></tr>
+    </table>
+
+    <h2 id="encryption">What we can and can't see</h2>
+    <p>Your passphrase never leaves your device. It locks your private key before the key is sent to us, so we only ever hold the locked copy. Without your passphrase, nobody can unlock it, including us. That also means <strong>we can't reset your passphrase or get your packages back if you forget it.</strong></p>
+    <p>Things we <strong>can't</strong> see: what's in a message or link, file names, file contents, and thumbnails.</p>
+    <p>Things we <strong>can</strong> see, because the site needs them to work: which account sent a package to which account, when it was sent, how many files it has and how big they are, and whether it's waiting, accepted or declined.</p>
+
+    <h2 id="direct">Direct transfers</h2>
+    <p>When both of you are online, files can go straight from your browser to theirs instead of through our server. To connect, both browsers find out each other's IP address. Note that this is not exclusive to our service only, but it means <strong>the person you're sending to, or getting a file from, may see your IP address</strong> during a direct transfer (we recommend a VPN for people you don't trust). A Cloudflare server helps the two browsers find each other. If a network blocks direct connections, the transfer can go through a Cloudflare relay instead. It's still end-to-end encrypted, so the relay can't read it, but the other person's browser can still find out your IP address while connecting.</p>
+    <p>Direct offers (who offered to who, and when) are deleted within a day.</p>
+
+    <h2 id="online">Online status</h2>
+    <p>Anyone who has your ID (or your username, if you're findable by it) can see whether you're online. People you've blocked <em>cannot</em> see it. With Safe Mode on: only people you trust can see whether you're online or not.</p>
+
+    <h2 id="device">On your device</h2>
+    <p>Your browser keeps a few things: the sign-in cookie, your unlocked private key (which can't be copied out by websites), your light or dark theme, whether markdown is on, which What's New you've seen, and files while they're being downloaded. Signing out removes the cookie and the key. The cookie and key are needed for the site to work, and the theme and markdown choices are just remembered for you. This doesn't track you, so there are no tracking cookies and no cookie banner. We don't track you across other websites and no one <em>can</em> through carepkg, therefore, Do Not Track signals don't change anything.</p>
+
+    <h2 id="others">Other services</h2>
+    <p>carepkg runs on Cloudflare, which handles the traffic to the site and stores the encrypted data. Cloudflare sees your IP address when you visit, like any host would. We don't save IP addresses ourselves, with two exceptions: a hash of it for a few hours when you ask for a login code, so nobody can spam people with codes, and banned accounts (see <a href="#stored">What we store</a> and <a href="#reports">Reports and the law</a>). Cloudflare may keep short-term logs of their own, under their privacy policy. When you ask for a login code, Cloudflare Turnstile checks that you're not a bot. It looks at things like your IP address and your browser, and Cloudflare may use that to get better at spotting bots. Cloudflare has servers around the world, so your data may be handled outside your country, including in the US. For people in the EU and UK, these transfers are covered by Cloudflare's EU-U.S. Data Privacy Framework certification and the Standard Contractual Clauses in their data processing agreement. Login codes are emailed through Resend, which keeps that email (your address, the code inside it, and whether it was delivered) for 30 days. If an email to you bounces or gets marked as spam, Resend keeps your address on a list so it isn't emailed again. Resend is based in the US and is also covered by the EU-U.S. Data Privacy Framework. Donations go through Ko-fi, which has its own privacy policy. We never see your payment details. When you donate, Ko-fi sends us your details with it. We only save how much you gave plus a number so the same donation doesn't get counted more than once.</p>
+
+    <h2 id="reports">Reports and the law</h2>
+    <p>If you report a package, you can send us what's in it so we can look at it. That's the only way we ever see what's inside a package.</p>
+    <p>If a report shows child sexual abuse material, US law (18 U.S.C. 2258A) requires us to report it to the National Center for Missing &amp; Exploited Children (NCMEC), who may pass it on to the police. We include what we have about the sender's account. We have to keep that report's contents for 1 year, then we delete them.</p>
+    <p>If we ban an account for child safety, we record the IP address it connects from and include it in our NCMEC report, so the police can find where it came from.</p>
+    <p>If the police or a court ask us for data, we only hand over what the law requires, and we can only give what we have. We don't have your messages or files<strong>, so we can't give them out. We don't keep your email either, only Resend has it for a while (see <a href="#others">Other services</a>).</strong> Before handing anything over, we'll tell you, unless the law or a court order says we can't, it's an emergency, or it's about child exploitation. We don't tell people when we report them to NCMEC, since that could warn them and put a child at risk.</p>
+
+    <h2 id="basis">Why we're allowed to use your data</h2>
+    <p>For people in the EU and UK, the law (GDPR) asks us to say why we use each piece of data:</p>
+    <ul>
+      <li><strong>To run the service you signed up for</strong> (contract): your email hash, login codes, sessions, username, ID, keys, packages, files, safe mode, your trusted and blocked lists, your previously sent list, and when you agreed to the terms.</li>
+      <li><strong>To keep carepkg safe</strong> (legitimate interests): rate limit logs, account age limits, reports, warnings, limits, suspensions, copyright strikes, bans, and anything we send to NCMEC.</li>
+    </ul>
+    <p>You need an email to make an account, because that's how you sign in. Rate limits and new-account limits are automatic, but they only slow sending down for a while. We don't make automated decisions that have legal or similarly significant effects on you.</p>
+
+    <h2 id="rights">Your choices</h2>
+    <p>You can change your username and ID, clear your inbox, and delete your account at any time. If you lost your passphrase, email us and we'll delete it once we know it's yours. Deleting your account removes everything linked to it from our server, except for reports which we keep for up-to 30 days (or 1 year if sent to NCMEC) so deleting an account cannot be used to erase evidence. There are two more exceptions. Packages you already sent stay with whoever got them, with your username on them (and your email hash, which only we can see for up to 7 days), until they would normally be deleted. If you were reported or suspended, we keep your email hash for as long as the report, or until the suspension ends. That way you can still be banned, and nobody can skip a suspension by making a new account. Copies in our database backups disappear within 30 days. If you have a question about your data, email <a href="mailto:contact@carepkg.app">contact@carepkg.app</a>.</p>
+    <p>If you're in the EU or UK, you also have the right to see the data we have about you, fix it, delete it, get a copy of it, limit or object to how we use it, and complain to your local data protection authority. Email <a href="mailto:contact@carepkg.app">contact@carepkg.app</a> and we'll answer within one month. Most of what we hold is hashed or encrypted, so a copy of your data will mostly be those scrambled values.</p>
+
+    <h2 id="age">Age</h2>
+    <p>You need to be at least 13 to use carepkg. If we learn that someone under 13 has an account, we'll delete it.</p>
+
+    <h2 id="security">Keeping your data safe</h2>
+    <p>We hash or encrypt almost everything we store, and keep our secret keys separate from the database. If a breach ever exposes your data, we'll tell the authorities where the law requires it (within 72 hours under GDPR), and tell you without delay if it puts you at risk.</p>
+
+    <h2 id="changes">Changes</h2>
+    <p>If this Privacy Policy changes in a way that you should be notified for (anything major), we'll say so on the site before it takes effect. The date at the very top of the page states when this Privacy Policy was last updated.</p>
+  </main>
+
+</body>
+</html>

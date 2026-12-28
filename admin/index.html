@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>carepkg admin</title>
+  <link rel="icon" type="image/png" href="">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <header>
+    <span class="logo"><img class="logo-icon" alt=""><span>carepkg<span class="tld">.app</span></span><span class="tag">admin</span></span>
+    <nav>
+      <span class="updated"></span>
+      <button class="link forget" hidden>forget key</button>
+    </nav>
+  </header>
+
+  <main class="admin">
+    <form class="gate" hidden>
+      <input name="server" type="url" placeholder="server" autocomplete="off" required>
+      <input name="key" type="password" placeholder="admin key" autocomplete="off" required>
+      <button type="submit">open</button>
+    </form>
+
+    <div class="board" hidden>
+      <section class="card">
+        <div class="card-top">
+          <h2>Reports</h2>
+          <div class="tools">
+            <span class="dim" data-v="reportCount"></span>
+            <button class="quiet small-btn new-request" type="button">new request</button>
+          </div>
+        </div>
+        <form class="request-form" hidden>
+          <input name="who" placeholder="their ID, like 4Y4F-TKJ6-T3" autocomplete="off" required>
+          <select name="reason" required>
+            <option value="" disabled selected>reason</option>
+            <option value="intimate">intimate image</option>
+            <option value="copyright">copyright</option>
+            <option value="child">child safety</option>
+            <option value="harassment">harassment</option>
+            <option value="illegal">illegal</option>
+            <option value="spam">spam</option>
+            <option value="other">other</option>
+          </select>
+          <textarea name="note" maxlength="2000" placeholder="what the email said, who sent it, how to reach them"></textarea>
+          <div class="tools">
+            <button type="submit">make request</button>
+            <span class="dim request-result"></span>
+          </div>
+        </form>
+        <ul class="reports"></ul>
+      </section>
+
+      <section class="card">
+        <div class="card-top">
+          <h2>Bans</h2>
+          <span class="dim" data-v="banCount"></span>
+        </div>
+        <ul class="reports bans"></ul>
+      </section>
+
+      <section class="card">
+        <div class="card-top">
+          <h2>Banner</h2>
+          <span class="dim" data-v="bannerState"></span>
+        </div>
+        <form class="banner-form">
+          <textarea name="text" maxlength="300" placeholder="nothing showing"></textarea>
+          <div class="tools">
+            <button type="submit">save</button>
+            <button class="quiet banner-clear" type="button">clear</button>
+            <div class="tools push aligns">
+              <button class="quiet small-btn" type="button" data-align="left">left</button>
+              <button class="quiet small-btn" type="button" data-align="center">middle</button>
+              <button class="quiet small-btn" type="button" data-align="right">right</button>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <section class="card">
+        <div class="card-top">
+          <h2>What's New</h2>
+          <span class="dim" data-v="newsState"></span>
+        </div>
+        <form class="news-form">
+          <input name="version" placeholder="1.2.0" required>
+          <textarea name="text" maxlength="4000" placeholder="*title*&#10;* point"></textarea>
+          <div class="tools">
+            <button type="submit">publish</button>
+            <button class="quiet news-new" type="button">new</button>
+          </div>
+        </form>
+        <ul class="reports news"></ul>
+      </section>
+
+      <section class="tiles">
+        <div class="tile">
+          <span class="tile-label">Users</span>
+          <span class="tile-value" data-v="users"></span>
+          <span class="tile-sub" data-v="usersFresh"></span>
+        </div>
+        <div class="tile">
+          <span class="tile-label">Waiting in inboxes</span>
+          <span class="tile-value" data-v="waiting"></span>
+          <span class="tile-sub" data-v="holdSize"></span>
+        </div>
+        <div class="tile">
+          <span class="tile-label">Files stored</span>
+          <span class="tile-value" data-v="filesDone"></span>
+          <span class="tile-sub" data-v="storedSize"></span>
+        </div>
+        <div class="tile">
+          <span class="tile-label">Live transfers</span>
+          <span class="tile-value" data-v="offers"></span>
+          <span class="tile-sub" data-v="uploadingSize"></span>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-top">
+          <h2>Storage</h2>
+          <span class="dim" data-v="cost"></span>
+        </div>
+        <div class="meter"><div class="meter-fill"></div></div>
+        <p class="dim" data-v="storageText"></p>
+      </section>
+
+      <section class="card">
+        <div class="card-top">
+          <h2>Packages</h2>
+          <span class="dim" data-v="pkgTotal"></span>
+        </div>
+        <div class="segbar"></div>
+        <ul class="legend"></ul>
+      </section>
+
+      <div class="split">
+        <section class="card">
+          <h2>Privacy checks</h2>
+          <ul class="checks"></ul>
+        </section>
+
+        <section class="card">
+          <h2>Activity</h2>
+          <table class="facts"><tbody></tbody></table>
+        </section>
+      </div>
+
+      <section class="card">
+        <div class="card-top">
+          <h2>Accounts</h2>
+          <span class="dim" data-v="accountCount"></span>
+        </div>
+        <form class="find-form tools">
+          <input name="email" type="email" placeholder="find by email" autocomplete="off" required>
+          <button type="submit">find</button>
+        </form>
+        <ul class="accounts found" hidden></ul>
+        <ul class="accounts all"></ul>
+      </section>
+    </div>
+  </main>
+
+  <dialog class="act">
+    <div class="box">
+      <div class="settings-top">
+        <h2 class="act-title">Take action</h2>
+        <button class="close" type="button" aria-label="close">✕</button>
+      </div>
+      <p class="dim act-who"></p>
+
+      <div class="act-view act-main" data-view="main">
+        <button class="quiet act-pick" type="button" data-view="warn">Warn</button>
+        <button class="quiet act-pick" type="button" data-view="limit">Lower limits</button>
+        <button class="quiet act-pick" type="button" data-view="suspend">Suspend</button>
+        <button class="quiet act-pick" type="button" data-action="unsuspend" data-label="lift their limits and suspension">Lift limits and suspension</button>
+        <button class="quiet act-pick" type="button" data-action="purge" data-label="remove every package they sent">Remove their packages</button>
+        <button class="quiet act-pick" type="button" data-action="rename" data-label="reset their username to a random one and warn them">Reset username</button>
+        <button class="quiet act-pick" type="button" data-action="strike" data-label="give them a copyright strike and remove the reported package (3 strikes deletes the account)">Copyright strike</button>
+        <button class="danger-btn act-pick" type="button" data-action="ban" data-label="ban them">Ban</button>
+        <button class="danger-btn act-pick" type="button" data-action="child" data-label="child safety ban them, and keep their IP for NCMEC">Child safety ban</button>
+        <button class="danger-btn act-pick" type="button" data-action="delete" data-label="delete their whole account">Delete account</button>
+      </div>
+
+      <div class="act-view act-main" data-view="edit" hidden>
+        <button class="quiet act-pick edit-verify" type="button" data-action="verify" data-label="verify them, so they skip the new account limits">Verify</button>
+        <button class="quiet act-pick" type="button" data-action="rename" data-label="reset their username to a random one and warn them">Reset username</button>
+        <button class="danger-btn act-pick" type="button" data-action="delete" data-label="delete their whole account">Delete account</button>
+      </div>
+
+      <div class="act-view" data-view="warn" hidden>
+        <h3>Warn</h3>
+        <textarea class="act-text" maxlength="500" placeholder="what they'll see"></textarea>
+        <button class="act-go" type="button" data-action="warn">Send warning</button>
+      </div>
+
+      <div class="act-view" data-view="limit" hidden>
+        <h3>Lower limits</h3>
+        <p class="dim">Packages an hour</p>
+        <div class="opts" data-name="rate">
+          <button class="quiet small-btn" type="button" data-value="1">1</button>
+          <button class="quiet small-btn on" type="button" data-value="5">5</button>
+          <button class="quiet small-btn" type="button" data-value="10">10</button>
+        </div>
+        <p class="dim">For</p>
+        <div class="opts" data-name="hours">
+          <button class="quiet small-btn" type="button" data-value="1">1 hour</button>
+          <button class="quiet small-btn" type="button" data-value="6">6 hours</button>
+          <button class="quiet small-btn on" type="button" data-value="24">1 day</button>
+          <button class="quiet small-btn" type="button" data-value="72">3 days</button>
+          <button class="quiet small-btn" type="button" data-value="168">1 week</button>
+        </div>
+        <button class="act-go" type="button" data-action="limit">Lower limits</button>
+      </div>
+
+      <div class="act-view" data-view="suspend" hidden>
+        <h3>Suspend</h3>
+        <p class="dim">For</p>
+        <div class="opts" data-name="hours">
+          <button class="quiet small-btn" type="button" data-value="1">1 hour</button>
+          <button class="quiet small-btn on" type="button" data-value="24">1 day</button>
+          <button class="quiet small-btn" type="button" data-value="72">3 days</button>
+          <button class="quiet small-btn" type="button" data-value="168">1 week</button>
+          <button class="quiet small-btn" type="button" data-value="720">30 days</button>
+        </div>
+        <button class="act-go" type="button" data-action="suspend">Suspend</button>
+      </div>
+
+      <div class="act-view act-confirm" data-view="confirm" hidden>
+        <p class="act-ask"></p>
+        <div class="row">
+          <button class="act-yes" type="button">Yes</button>
+          <button class="danger-btn act-no" type="button">Nevermind</button>
+        </div>
+      </div>
+
+      <button class="link act-back" type="button" hidden>back</button>
+    </div>
+  </dialog>
+
+  <div class="tip" hidden></div>
+
+  <script src="admin.js"></script>
+</body>
+</html>

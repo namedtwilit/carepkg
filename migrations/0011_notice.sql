@@ -1,0 +1,5 @@
+CREATE TABLE notice (
+  id INTEGER PRIMARY KEY CHECK (id = 1),
+  text TEXT NOT NULL,
+  updated INTEGER NOT NULL
+);

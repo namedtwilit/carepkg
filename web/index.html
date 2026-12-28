@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>carepkg, send big files and messages privately</title>
+  <meta name="description" content="Send messages and files to someone, even really big ones. Encrypted so only they can open it.">
+  <meta name="theme-color" content="#8900de">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://carepkg.app/">
+  <meta property="og:site_name" content="carepkg">
+  <meta property="og:title" content="carepkg">
+  <meta property="og:description" content="Send messages and files to someone, even really big ones. Encrypted so only they can open it.">
+  <meta property="og:image" content="https://carepkg.app/card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="icons/label.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="shared.js"></script>
+</head>
+<body>
+  <header>
+    <a class="logo home" href="/"><img class="logo-icon" src="icons/label.png" alt=""><span>carepkg<span class="tld">.app</span></span></a>
+    <nav>
+      <span class="who"></span>
+      <button class="link myid" hidden>settings</button>
+      <button class="link corner" hidden>sign out</button>
+    </nav>
+  </header>
+
+  <main>
+    <p class="notice" hidden></p>
+
+    <section class="welcome" hidden>
+      <div class="intro">
+        <div class="pitch">
+          <h1>Send files without the "This file is too big."</h1>
+          <p>Up to 2GB, or any size if you're both online. Encrypted, so only they can open it.</p>
+          <button class="welcome-btn" type="button">Get started</button>
+          <p class="soon">Maximum offline file size planned to increase :)</p>
+        </div>
+        <picture>
+          <source media="(max-width: 900px)" srcset="inbox-phone.webp" width="804" height="1494">
+          <img class="shot" src="inbox.webp" width="1012" height="1148" alt="A carepkg inbox with a 1.7 GB file waiting to be accepted">
+        </picture>
+      </div>
+      <div class="points">
+        <div>
+          <h2>We can't read it</h2>
+          <p>Everything gets locked on your device before it's even sent. So not even we can open it.</p>
+        </div>
+        <div>
+          <h2>You pick who sends you stuff</h2>
+          <p>People need your private ID to send you something.</p>
+        </div>
+        <div>
+          <h2>No ads and completely free!</h2>
+          <p>It runs on purely donations and is soon to be open source.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="auth" hidden>
+      <div class="auth-card">
+        <div class="auth-inner">
+          <h2 class="auth-title">What's your email?</h2>
+
+          <form class="auth-step step-email">
+            <div class="field-head"><span>Email</span><small>We never store your email, only a scrambled version of it. Promise :)</small></div>
+            <input name="email" type="email" autocomplete="email" required>
+            <label class="check"><input type="checkbox" name="age"><span>I agree I am 13+</span></label>
+            <label class="check"><input type="checkbox" name="terms"><span>I agree to the <a href="/terms" target="_blank">Terms of Service</a> and <a href="/privacy" target="_blank">Privacy Policy</a></span></label>
+            <div class="bot-check"></div>
+            <button type="submit" disabled>Continue</button>
+          </form>
+
+          <form class="auth-step step-code" hidden>
+            <div class="field-head"><span>Code</span><small>We sent a 6 digit code to your email</small></div>
+            <input name="code" inputmode="numeric" maxlength="6" autocomplete="one-time-code" required>
+            <button type="submit">Continue</button>
+          </form>
+
+          <form class="auth-step step-new" hidden>
+            <div class="name-row">
+              <div class="field-head"><span>Username</span><small>How people see you. 3 to 14 letters, numbers or _</small></div>
+              <input name="username" maxlength="14" autocomplete="off">
+            </div>
+            <div class="field-head"><span>Passphrase</span><small>Locks your messages, so only you can read them</small></div>
+            <input name="pass" type="password" autocomplete="new-password" required>
+            <input name="again" type="password" placeholder="type it again" autocomplete="new-password" required>
+            <p class="note">You'll need this on new devices. Lose it and you lose your account.</p>
+            <button type="submit">Create account</button>
+          </form>
+
+          <form class="auth-step step-back" hidden>
+            <div class="field-head"><span>Passphrase</span><small>The one you made when you signed up</small></div>
+            <input name="pass" type="password" autocomplete="current-password" required>
+            <button type="submit">Unlock</button>
+            <p class="note">Forgot it? Email <a href="mailto:contact@carepkg.app">contact@carepkg.app</a></p>
+          </form>
+
+          <div class="auth-step step-paused" hidden>
+            <p class="paused-text"></p>
+            <div class="row">
+              <button class="quiet small-btn my-data" type="button">Download my data</button>
+              <button class="danger-btn small-btn delete-account" type="button">Delete account</button>
+            </div>
+          </div>
+
+          <button class="link leave" type="button" hidden>use a different email</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" hidden>
+      <div class="panel-top">
+        <button class="theme" type="button">light theme</button>
+        <p class="banner">Bookmark this site and <a href="https://ko-fi.com/namedtwilit" target="_blank" rel="noopener">buy me a coffee</a> so it can stay free.</p>
+      </div>
+
+      <div class="tabs">
+        <button class="tab on" type="button" data-tab="inbox">Inbox</button>
+        <button class="tab" type="button" data-tab="send">Send</button>
+      </div>
+
+      <div class="grid" data-tab="inbox">
+        <section class="inbox">
+          <div class="inbox-top">
+            <div class="views">
+              <button class="view on" type="button" data-view="inbox">Inbox</button>
+              <button class="view" type="button" data-view="sent">Sent</button>
+            </div>
+            <button class="quiet small-btn clear" type="button" hidden>clear</button>
+          </div>
+          <div class="empty">
+            <img class="empty-icon" src="icons/label.png" alt="">
+            <p class="empty-text">sign in to see your inbox</p>
+            <button class="quiet small-btn share" type="button" hidden>copy send link</button>
+          </div>
+          <ul class="list"></ul>
+        </section>
+
+        <form class="send" id="send">
+          <input name="to" type="text" placeholder="Enter ID or username" autocomplete="off" required>
+          <p class="to-name"></p>
+          <div class="recent" hidden></div>
+          <textarea name="text" maxlength="2000" placeholder="Message or link"></textarea>
+          <p class="or">or</p>
+          <label class="drop">
+            <input name="pick" type="file" multiple hidden>
+            <span class="drop-text">Drag and drop a file</span>
+            <span class="drop-sub">click to select or Ctrl+V</span>
+          </label>
+        </form>
+
+        <button class="quiet cancel" type="button">Cancel</button>
+        <button class="send-btn" type="submit" form="send">Send</button>
+      </div>
+
+      <p class="live-status" hidden></p>
+    </section>
+
+    <div class="costs" hidden>
+      <a class="cost-label" href="https://ko-fi.com/namedtwilit" target="_blank" rel="noopener">Server costs this month</a>
+      <span class="cost-num"></span>
+    </div>
+  </main>
+
+  <footer class="foot"><a href="/privacy">privacy</a> · <a href="/terms">terms</a> · <a href="/terms#intimate">report an image</a></footer>
+
+  <dialog id="offer">
+    <div class="box">
+      <div class="offer-top">
+        <img class="offer-icon" src="icons/lift.png" alt="">
+        <p class="offer-from"></p>
+      </div>
+      <p class="offer-files"></p>
+      <div class="row">
+        <button class="offer-yes">accept</button>
+        <button class="quiet offer-no">decline</button>
+      </div>
+      <button class="link offer-block" type="button">block</button>
+    </div>
+  </dialog>
+
+
+  <dialog id="report">
+    <div class="box">
+      <h2>Report</h2>
+      <p class="note">This sends us the message, file names and thumbnails so we can look at it.</p>
+      <form id="report-form">
+        <select name="reason" required>
+          <option value="" disabled selected>pick a reason</option>
+          <option value="spam">spam</option>
+          <option value="harassment">harassment</option>
+          <option value="illegal">illegal</option>
+          <option value="child">child safety</option>
+          <option value="intimate">intimate image of me</option>
+          <option value="copyright">copyright</option>
+          <option value="other">other</option>
+        </select>
+        <button type="submit">send report</button>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog id="delete">
+    <div class="box">
+      <h2 class="confirm-title">Delete account</h2>
+      <form class="delete-form">
+        <input name="pass" type="password" autocomplete="current-password" required>
+        <div class="row">
+          <button class="danger-btn" type="submit">Delete</button>
+          <button class="quiet delete-no" type="button">Nevermind</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog id="warning" class="locked">
+    <div class="box">
+      <h2>A warning from carepkg</h2>
+      <p class="warn-text"></p>
+      <p class="note">Breaking the <a href="/terms" target="_blank">Terms</a> again can get your account limited, paused or banned.</p>
+      <button type="button">got it</button>
+    </div>
+  </dialog>
+
+  <dialog id="confirm">
+    <div class="box">
+      <h2 class="confirm-title">Are you sure?</h2>
+      <p class="note confirm-text" hidden></p>
+      <div class="row">
+        <button class="confirm-yes">Yes</button>
+        <button class="danger-btn confirm-no">Nevermind</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="news">
+    <div class="box">
+      <h2>What's New</h2>
+      <div class="news-list"></div>
+      <button type="button" class="news-ok">got it</button>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+ALTER TABLE users ADD COLUMN limited_until INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE users ADD COLUMN suspended_until INTEGER NOT NULL DEFAULT 0;
+
+CREATE TABLE warnings (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id TEXT NOT NULL,
+  text TEXT NOT NULL,
+  created INTEGER NOT NULL
+);
+
+CREATE INDEX warnings_user ON warnings(user_id);
