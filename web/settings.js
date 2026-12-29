@@ -1,4 +1,4 @@
-const VERSION = "1.3.4"
+const VERSION = "1.3.5"
 const HIDDEN = "••••-••••-••"
 const idText = document.querySelector(".idtext")
 const showBtn = document.querySelector(".show")

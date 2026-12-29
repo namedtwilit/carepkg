@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Security - carepkg</title>
+  <link rel="icon" type="image/png" href="icons/label.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="shared.js"></script>
+</head>
+<body>
+  <header>
+    <a class="logo home" href="/"><img class="logo-icon" src="icons/label.png" alt=""><span>carepkg<span class="tld">.app</span></span></a>
+    <nav>
+      <a class="link" href="/privacy">privacy</a>
+    </nav>
+  </header>
+
+  <main class="doc">
+    <h1>Security</h1>
+    <p class="updated">Last updated December 29, 2026</p>
+
+    <p>We say that we can't read what you send. This page explains how that works, what can still go wrong, and how to tell us if you find a problem.</p>
+
+    <h2 id="locked">What's locked</h2>
+    <p>Messages, links, files, file names and thumbnails are locked in your browser before they're sent. Only the person you're sending to can unlock them. Our server stores a locked version and never has the key.</p>
+    <p>We can still see who sent a package to who, when, how many files it has and how big they are. The full list is on our <a href="/privacy">Privacy page</a>.</p>
+    <p>If someone reports a package, their browser sends us the key to that one package so we can check it. It doesn't open anything else.</p>
+
+    <h2 id="how">How it works</h2>
+    <p>When you make an account, your browser makes two keys. The public key locks things, and anyone sending something to you uses the key. The private key unlocks them. Only you can use your private key.</p>
+    <p>Your passphrase locks your private key before it leaves your browser. We keep that locked copy so you can sign in on another device, but we never get your passphrase, so we cannot open your private key or your packages.</p>
+    <p>Every package is locked with a new key that's only used once. Files that are sent directly are also locked the same way.</p>
+    <p>If you prefer the technical names:</p>
+    <ul>
+      <li><strong>Keys:</strong> ECDH on P-256, with a new sender key for every package</li>
+      <li><strong>Packages and files:</strong> AES-256-GCM, with the key made by HKDF-SHA-256. Files get their own random key, which is sent inside the locked package</li>
+      <li><strong>Your private key:</strong> locked with AES-256-GCM, using your passphrase and 600,000 rounds of PBKDF2-SHA-256</li>
+      <li><strong>Direct transfers:</strong> Uses WebRTC, with the files already locked before they are sent</li>
+    </ul>
+    <p>All of this uses the encryption built into your browser (Web Crypto). We did <em>not</em> make our own.</p>
+
+    <h2 id="risks">What can still go wrong</h2>
+    <ul>
+      <li><strong>You forget your passphrase.</strong> We can't reset it, and your packages cannot be opened anymore.</li>
+      <li><strong>Someone gets your passphrase.</strong> They still need to get into your email to sign in, but use a long one that you don't use anywhere else. We recommend using a random password generator to come up with your passphrase, as it's safest. Save it in a password manager, because we can't reset it.</li>
+      <li><strong>The person you sent it to shares it.</strong> Once they open it, they can save it, screenshot it or send it to someone else.</li>
+      <li><strong>Your device has a virus.</strong> It can see whatever you can see. We can't control what's on your device, which means we can't remove a virus for you, and we're not responsible for what it steals. If you think you have one, get rid of it before you sign in.</li>
+      <li><strong>Our server gets hacked.</strong> What's stored there stays locked. But the site's code and everyone's public keys come from our server, so a hacker could change them to read <em>new</em> packages. This is true for any encrypted website. We warn you if someone you sent to before has a different key now.</li>
+      <li><strong>Direct transfers show your IP address</strong> to the other person. This only happens if you both trust each other or it's over 2GB, and we warn you if they're not in your trusted users.</li>
+    </ul>
+    <p>carepkg is run by one person, and no security company has checked it yet.</p>
+
+    <h2 id="report">Found a problem?</h2>
+    <p>Email <a href="mailto:contact@carepkg.app">contact@carepkg.app</a> with "security" in the subject. Tell us what you found and how to make it happen again. We'll reply within 3-14 days, and tell you when it's fixed.</p>
+    <p>Please:</p>
+    <ul>
+      <li>only test with your own accounts</li>
+      <li>don't open, change or delete other people's stuff</li>
+      <li>don't spam the site or try to take it down</li>
+      <li>give us time to fix it before you post about it</li>
+    </ul>
+    <p>If you follow these, we won't ban you or take legal action over it.</p>
+    <p>We can't pay for reports right now, but we'll put your name on this page if you'd like.</p>
+
+    <h2 id="thanks">Thank you</h2>
+    <p>Nobody yet, soon to be you?</p>
+  </main>
+
+</body>
+</html>
