@@ -428,14 +428,16 @@ export async function keyFor(request, env) {
   return Response.json({ ok: true, pub: row.pub_key, username: row.username })
 }
 
+export async function trusts(env, user, them) {
+  return !!(await env.carepkg.prepare("SELECT 1 FROM trusts WHERE user_id = ? AND trusted = ?").bind(user, them).first())
+}
+
 export async function allowedFrom(env, target, sender) {
   const db = env.carepkg
   const blocked = await db.prepare("SELECT 1 FROM blocks WHERE user_id = ? AND blocked = ?").bind(target, sender).first()
   if (blocked) return false
   const t = await db.prepare("SELECT safe_mode FROM users WHERE id = ?").bind(target).first()
-  if (!t.safe_mode) return true
-  const trusted = await db.prepare("SELECT 1 FROM trusts WHERE user_id = ? AND trusted = ?").bind(target, sender).first()
-  return !!trusted
+  return !t.safe_mode || trusts(env, target, sender)
 }
 
 export async function takeSend(env, user, target, kind) {

@@ -1,6 +1,6 @@
 import { DurableObject } from "cloudflare:workers"
 import { randomHex, hmac, seal, unseal, nope, HOUR, DAY } from "./util.js"
-import { findTarget, compact, allowedFrom, takeSend } from "./account.js"
+import { findTarget, compact, allowedFrom, trusts, takeSend } from "./account.js"
 
 const MAX_FILES = 20
 const MAX_PINS = 10
@@ -325,7 +325,8 @@ export async function offer(request, env, user) {
   const proof = await seal(env, "offer", JSON.stringify({
     id, from: user, sender: me.email_hash, to: target, hash: await hmac(env.PEPPER, box), at: Date.now()
   }))
-  const seen = await notify(env, target, { type: "offer", id, from: me.username, box, proof })
+  const trusted = target === user || await trusts(env, target, user)
+  const seen = await notify(env, target, { type: "offer", id, from: me.username, box, proof, trusted })
   if (!seen) {
     await db.prepare("DELETE FROM offers WHERE id = ?").bind(id).run()
     return nope(409, { why: "they went offline" })
@@ -424,7 +425,8 @@ export async function online(request, env, user) {
   const target = await findTarget(env, new URL(request.url).searchParams.get("to"))
   if (!target) return nope(404, { why: "no one has that ID or username" })
   if (!(await allowedFrom(env, target, user))) return Response.json({ ok: true, online: false })
-  return Response.json({ ok: true, online: await box(env, target).online() })
+  const direct = target === user || (await trusts(env, user, target) && await trusts(env, target, user))
+  return Response.json({ ok: true, online: await box(env, target).online(), direct })
 }
 
 export async function keepSent(request, env, user) {

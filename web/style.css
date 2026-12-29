@@ -806,6 +806,11 @@ dialog[open]::backdrop {
   color: var(--dim);
 }
 
+.offer-ip {
+  margin: 0 0 16px;
+  color: #d03b3b;
+}
+
 #id {
   width: 440px;
   max-width: calc(100% - 24px);

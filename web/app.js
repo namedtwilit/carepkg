@@ -17,6 +17,7 @@ const warnText = document.querySelector(".warn-text")
 const offerBox = document.querySelector("#offer")
 const offerFrom = document.querySelector(".offer-from")
 const offerFiles = document.querySelector(".offer-files")
+const offerIp = document.querySelector(".offer-ip")
 const reportBox = document.querySelector("#report")
 const reportForm = document.querySelector("#report-form")
 const reportBtn = reportForm.querySelector("button")
@@ -457,6 +458,7 @@ async function showOffer(m) {
   if (current !== m) return
   offerFrom.textContent = `${m.from} wants to send you`
   offerFiles.textContent = howMuch(m.d.files.length, m.d.files.reduce((a, f) => a + f.size, 0))
+  offerIp.hidden = m.trusted
   offerBox.showModal()
 }
 
@@ -1532,7 +1534,13 @@ async function deliver(to, text, picks) {
 
   if (picks.length) {
     const on = await (await fetch(`/api/online?to=${q}`)).json()
-    if (on.online) {
+    // direct shows your ip to them, so strangers only get it when there's no other way
+    if (on.online && !on.direct && total > MAX_STORED) {
+      if (!(await ask(`Over 2GB goes straight to them, so ${kd.username || "they"} will be able to see your IP address.`))) {
+        return sendDone("cancelled", false)
+      }
+    }
+    if (on.online && (on.direct || total > MAX_STORED)) {
       sendBtn.textContent = "waiting for them to accept..."
       const o = await offerLive(kd, to, picks)
       if (o.why) return sendFailed(o.why)
